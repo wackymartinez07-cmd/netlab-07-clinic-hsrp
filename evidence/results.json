@@ -1,0 +1,512 @@
+{
+  "lab": "netlab-07-clinic-hsrp",
+  "packetTracer": "9.0.1.0858",
+  "sha256": {
+    "build/plan.json": "b6d43ad3aef4d1a0880088ce472e7e7723d651a73c16172671ae339ddf25f2de",
+    "lab.pkt": "4067fb7a5ccb8971b046f5125ad880c47699d33d04faf421d512583aeb003dce",
+    "evidence/topology.png": "6057fcaa13778c1f1e25cac2794150de99ce3127ef84dc2de53851208ab0ab7f"
+  },
+  "packetBytes": 64651,
+  "devices": 6,
+  "links": 6,
+  "offline": {
+    "negativeTestsPassed": 7,
+    "secondBuildChanged": 0,
+    "validatorErrors": 0,
+    "validatorWarnings": 0
+  },
+  "checks": [
+    {
+      "phase": "baseline",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 6,
+        "links": 6,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 6,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HSRP groups 10 and 20",
+      "source": "R1 and R2",
+      "destination": "client and service VLANs",
+      "expectation": "R1 active and R2 standby for both VIPs",
+      "actual": {
+        "R1": [
+          [
+            "Gig0/0",
+            "10",
+            "110",
+            "P",
+            "Active",
+            "local",
+            "10.7.10.3",
+            "10.7.10.1"
+          ],
+          [
+            "Gig0/1",
+            "20",
+            "110",
+            "P",
+            "Active",
+            "local",
+            "10.7.20.3",
+            "10.7.20.1"
+          ]
+        ],
+        "R2": [
+          [
+            "Gig0/0",
+            "10",
+            "100",
+            "P",
+            "Standby",
+            "10.7.10.2",
+            "local",
+            "10.7.10.1"
+          ],
+          [
+            "Gig0/1",
+            "20",
+            "100",
+            "P",
+            "Standby",
+            "10.7.20.2",
+            "local",
+            "10.7.20.1"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "unchanged host gateway",
+      "source": "PC1",
+      "destination": "HSRP",
+      "expectation": "10.7.10.1",
+      "actual": "10.7.10.1",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "unchanged host gateway",
+      "source": "SRV1",
+      "destination": "HSRP",
+      "expectation": "10.7.20.1",
+      "actual": "10.7.20.1",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.7.20.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.7.20.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.7.20.10",
+      "expectation": "retrieve netlab-07-SRV1",
+      "actual": {
+        "url": "http://10.7.20.10",
+        "text": "netlab-07-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "interface state",
+      "source": "R1",
+      "destination": "GigabitEthernet0/0, GigabitEthernet0/1",
+      "expectation": "administratively down",
+      "actual": [
+        "GigabitEthernet0/0     10.7.10.2       YES manual administratively down down ",
+        "GigabitEthernet0/1     10.7.20.2       YES manual administratively down down "
+      ],
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "HSRP groups 10 and 20",
+      "source": "R1 and R2",
+      "destination": "client and service VLANs",
+      "expectation": "R2 active for both VIPs",
+      "actual": {
+        "R1": [
+          [
+            "Gig0/0",
+            "10",
+            "110",
+            "P",
+            "Init",
+            "unknown",
+            "unknown",
+            "10.7.10.1"
+          ],
+          [
+            "Gig0/1",
+            "20",
+            "110",
+            "P",
+            "Init",
+            "unknown",
+            "unknown",
+            "10.7.20.1"
+          ]
+        ],
+        "R2": [
+          [
+            "Gig0/0",
+            "10",
+            "100",
+            "P",
+            "Active",
+            "local",
+            "unknown",
+            "10.7.10.1"
+          ],
+          [
+            "Gig0/1",
+            "20",
+            "100",
+            "P",
+            "Active",
+            "local",
+            "unknown",
+            "10.7.20.1"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "unchanged host gateway",
+      "source": "PC1",
+      "destination": "HSRP",
+      "expectation": "10.7.10.1",
+      "actual": "10.7.10.1",
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "unchanged host gateway",
+      "source": "SRV1",
+      "destination": "HSRP",
+      "expectation": "10.7.20.1",
+      "actual": "10.7.20.1",
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.7.20.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.7.20.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.7.20.10",
+      "expectation": "retrieve netlab-07-SRV1",
+      "actual": {
+        "url": "http://10.7.20.10",
+        "text": "netlab-07-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "interface state",
+      "source": "R1",
+      "destination": "GigabitEthernet0/0, GigabitEthernet0/1",
+      "expectation": "up/up",
+      "actual": [
+        "GigabitEthernet0/0     10.7.10.2       YES manual up                    up ",
+        "GigabitEthernet0/1     10.7.20.2       YES manual up                    up "
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 6,
+        "links": 6,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 6,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HSRP groups 10 and 20",
+      "source": "R1 and R2",
+      "destination": "client and service VLANs",
+      "expectation": "R1 active and R2 standby for both VIPs",
+      "actual": {
+        "R1": [
+          [
+            "Gig0/0",
+            "10",
+            "110",
+            "P",
+            "Active",
+            "local",
+            "10.7.10.3",
+            "10.7.10.1"
+          ],
+          [
+            "Gig0/1",
+            "20",
+            "110",
+            "P",
+            "Active",
+            "local",
+            "10.7.20.3",
+            "10.7.20.1"
+          ]
+        ],
+        "R2": [
+          [
+            "Gig0/0",
+            "10",
+            "100",
+            "P",
+            "Standby",
+            "10.7.10.2",
+            "local",
+            "10.7.10.1"
+          ],
+          [
+            "Gig0/1",
+            "20",
+            "100",
+            "P",
+            "Standby",
+            "10.7.20.2",
+            "local",
+            "10.7.20.1"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "unchanged host gateway",
+      "source": "PC1",
+      "destination": "HSRP",
+      "expectation": "10.7.10.1",
+      "actual": "10.7.10.1",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "unchanged host gateway",
+      "source": "SRV1",
+      "destination": "HSRP",
+      "expectation": "10.7.20.1",
+      "actual": "10.7.20.1",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.7.20.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.7.20.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.7.20.10",
+      "expectation": "retrieve netlab-07-SRV1",
+      "actual": {
+        "url": "http://10.7.20.10",
+        "text": "netlab-07-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "startup configuration",
+      "source": "IOS",
+      "destination": "NVRAM",
+      "expectation": "all routers and switches confirm write memory",
+      "actual": [
+        [
+          "R1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "R2",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW2",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 6,
+        "links": 6,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 6,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HSRP groups 10 and 20",
+      "source": "R1 and R2",
+      "destination": "client and service VLANs",
+      "expectation": "R1 active and R2 standby for both VIPs",
+      "actual": {
+        "R1": [
+          [
+            "Gig0/0",
+            "10",
+            "110",
+            "P",
+            "Active",
+            "local",
+            "10.7.10.3",
+            "10.7.10.1"
+          ],
+          [
+            "Gig0/1",
+            "20",
+            "110",
+            "P",
+            "Active",
+            "local",
+            "10.7.20.3",
+            "10.7.20.1"
+          ]
+        ],
+        "R2": [
+          [
+            "Gig0/0",
+            "10",
+            "100",
+            "P",
+            "Standby",
+            "10.7.10.2",
+            "local",
+            "10.7.10.1"
+          ],
+          [
+            "Gig0/1",
+            "20",
+            "100",
+            "P",
+            "Standby",
+            "10.7.20.2",
+            "local",
+            "10.7.20.1"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "unchanged host gateway",
+      "source": "PC1",
+      "destination": "HSRP",
+      "expectation": "10.7.10.1",
+      "actual": "10.7.10.1",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "unchanged host gateway",
+      "source": "SRV1",
+      "destination": "HSRP",
+      "expectation": "10.7.20.1",
+      "actual": "10.7.20.1",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.7.20.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.7.20.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.7.20.10",
+      "expectation": "retrieve netlab-07-SRV1",
+      "actual": {
+        "url": "http://10.7.20.10",
+        "text": "netlab-07-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    }
+  ]
+}
