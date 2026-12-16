@@ -1,0 +1,50 @@
+{
+  "description": "07   /   Clinic access | Keep reception open\n\nAt opening time the preferred gateway needs maintenance. Staff must be able to reach the booking page without changing their network settings.\n\nReception must reach a synthetic booking page when the preferred gateway goes offline. Both routers participate in HSRP groups 10 and 20 with preemption. R1 has priority 110 and R2 priority 100.\n\nTest: Wait until both groups agree on the active router. Initial snapshots can show transient active or speak states. Compare ipconfig /all on PC1 and SRV1 and the HTTP body during each phase. Never substitute a physical IP for the virtual gateway.\n\nExpected: R1 was active in both groups. With both R1 LAN interfaces down, R2 took both virtual IPs. PC1 retrieved the booking marker and neither host changed its gateway. R1 preempted on restoration and was active after reopening.",
+  "notes": [
+    {
+      "x": 42,
+      "y": 38,
+      "text": "<table width=\"355\" cellspacing=\"0\" cellpadding=\"11\"><tr><td bgcolor=\"#142D48\" align=\"left\"><span style=\"font-size:12px;color:#77E0CD;font-weight:bold;\">FIELD LAB   /   07     CLINIC HSRP</span><br><span style=\"font-size:22px;color:#FFFFFF;font-weight:bold;\">Keep reception open</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"left\"><span style=\"font-size:14px;color:#162F49;\">The primary router needs maintenance just<br>as the clinic opens. Reception cannot<br>change its gateway.</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:12px;color:#135A97;font-weight:bold;\">TRY IT</span><br><span style=\"font-size:14px;color:#162F49;\">Shut both R1 LAN ports. Check the booking<br>page, then restore both interfaces and<br>watch preemption.</span></td></tr></table>"
+    },
+    {
+      "x": 1516,
+      "y": 38,
+      "text": "<table width=\"354\" cellspacing=\"2\" cellpadding=\"8\"><tr><td bgcolor=\"#142D48\" colspan=\"3\" align=\"left\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">FIRST-HOP OWNERSHIP</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">Normal</span></td><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">R1 active</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">110</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">R1 isolated</span></td><td bgcolor=\"#FFF1D5\" align=\"center\"><span style=\"font-size:13px;color:#8C5007;font-weight:bold;\">R2 active</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">100</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">Restored</span></td><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">R1 preempts</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">110</span></td></tr><tr><td bgcolor=\"#F0F5FA\" colspan=\"3\" align=\"left\"><span style=\"font-size:13px;color:#405B73;\">Both groups must agree. Neither host should<br>change its gateway.</span></td></tr></table>"
+    },
+    {
+      "x": 710,
+      "y": 41,
+      "text": "<table width=\"195\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:14px;color:#135A97;font-weight:bold;\">R1   /   Preferred</span><br><span style=\"font-size:13px;color:#162F49;\">Priority 110   ·   .2</span></td></tr></table>"
+    },
+    {
+      "x": 950,
+      "y": 41,
+      "text": "<table width=\"203\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#EFEAFF\" align=\"left\"><span style=\"font-size:14px;color:#564794;font-weight:bold;\">R2   /   Standby</span><br><span style=\"font-size:13px;color:#162F49;\">Priority 100   ·   .3</span></td></tr></table>"
+    },
+    {
+      "x": 781,
+      "y": 277,
+      "text": "<table width=\"302\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">HSRP   /   preempt in both groups</span></td></tr></table>"
+    },
+    {
+      "x": 522,
+      "y": 316,
+      "text": "<table width=\"253\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:14px;color:#135A97;font-weight:bold;\">Group 10   /   Reception</span><br><span style=\"font-size:13px;color:#162F49;\">Virtual gateway   10.7.10.1</span></td></tr></table>"
+    },
+    {
+      "x": 1092,
+      "y": 316,
+      "text": "<table width=\"253\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#DEF5EC\" align=\"left\"><span style=\"font-size:14px;color:#026C67;font-weight:bold;\">Group 20   /   Booking</span><br><span style=\"font-size:13px;color:#162F49;\">Virtual gateway   10.7.20.1</span></td></tr></table>"
+    },
+    {
+      "x": 325,
+      "y": 615,
+      "text": "<table width=\"262\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#135A97\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Reception workstation</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.7.10.11/24   ·   SW1 F0/1</span></td></tr></table>"
+    },
+    {
+      "x": 1275,
+      "y": 615,
+      "text": "<table width=\"262\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#026C67\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Synthetic booking service</span></td></tr><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.7.20.10/24   ·   SW2 F0/1</span></td></tr></table>"
+    }
+  ]
+}
